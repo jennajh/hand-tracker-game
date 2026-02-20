@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesture Quiz - Hand-Controlled E-Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Ensure the video is hidden but active, while the canvas shows the mirrored feed */
+      #webcam {
+        display: none; 
+      }
+      .canvas-wrapper {
+        position: relative;
+        width: 640px;
+        height: 480px;
+        margin: 0 auto;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Gesture Quiz AI</h1>
+      <p class="instructions">Hover your hand over an answer to select it!</p>
+
+      <div class="canvas-wrapper">
+        <video id="webcam" autoplay playsinline></video>
+
+        <canvas id="gameCanvas" width="640" height="480"></canvas>
+
+        <div id="overlay" class="overlay">
+          <h2 id="overlayMessage">Ready to Learn?</h2>
+          <button id="startButton">Start Quiz</button>
+        </div>
+      </div>
+
+      <div id="scoreDisplay">
+        <p>Correct Answers: <span id="score">0</span></p>
+      </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="loading-content">
+        <div class="loader"></div>
+        <h2>Loading AI Models</h2>
+        <p id="loadingStatus">Initializing MediaPipe Hands...</p>
+      </div>
+    </div>
+
+    <!-- Load CDN dependencies synchronously in order (no async/defer) -->
+    <script src="https://unpkg.com/@tensorflow/tfjs@4/dist/tf.min.js"></script>
+    <script src="https://unpkg.com/@tensorflow-models/hand-pose-detection@2/dist/hand-pose-detection.min.js"></script>
+
+    <!-- Load our custom scripts after all dependencies are ready -->
+    <script src="handTracking.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
